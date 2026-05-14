@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlipzzyPayment V2 - Solusi Pembayaran Cepat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .payment-card:active { transform: scale(0.98); }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); }
+        .dark .glass { background: rgba(0, 0, 0, 0.2); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <header class="p-6 flex justify-between items-center max-w-2xl mx-auto w-full">
+        <div>
+            <h1 class="text-xl font-bold tracking-tight">AlipzzyPayment <span class="text-blue-500">V2</span></h1>
+            <p class="text-xs opacity-60">Simple Website</p>
+        </div>
+        <button id="themeToggle" class="p-2 rounded-xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700">
+            <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+            <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+    </header>
+
+    <main class="flex-grow flex flex-col items-center justify-center px-4 py-8 max-w-2xl mx-auto w-full">
+        
+        <div id="homePage" class="w-full space-y-6">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-semibold">Pilih Metode Pembayaran</h2>
+                <p class="text-sm opacity-60">Silahkan pilih salah satu metode di bawah ini</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+                <div onclick="showPage('qrisPage')" class="payment-card cursor-pointer p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center gap-4 transition-all hover:border-blue-500 hover:shadow-lg">
+                    <img src="https://files.catbox.moe/a25324.jpg" alt="QRIS" class="w-16 h-16 rounded-lg object-contain bg-slate-50 p-1" onerror="this.src='https://placehold.co/100x100?text=QRIS'">
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-lg">QRIS</h3>
+                        <p class="text-xs opacity-60">Scan barcode otomatis</p>
+                    </div>
+                    <svg class="w-5 h-5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+
+                <div onclick="showPage('gopayPage')" class="payment-card cursor-pointer p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center gap-4 transition-all hover:border-blue-500 hover:shadow-lg">
+                    <img src="https://files.catbox.moe/mug23y.jpg" alt="GoPay" class="w-16 h-16 rounded-lg object-contain bg-slate-50 p-1" onerror="this.src='https://placehold.co/100x100?text=GoPay'">
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-lg text-blue-400">GoPay</h3>
+                        <p class="text-xs opacity-60">Transfer via nomor handphone</p>
+                    </div>
+                    <svg class="w-5 h-5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+
+                <div onclick="showPage('danaPage')" class="payment-card cursor-pointer p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center gap-4 transition-all hover:border-blue-500 hover:shadow-lg">
+                    <img src="https://files.catbox.moe/vxuyz6.jpg" alt="Dana" class="w-16 h-16 rounded-lg object-contain bg-slate-50 p-1" onerror="this.src='https://placehold.co/100x100?text=Dana'">
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-lg text-blue-500">Dana</h3>
+                        <p class="text-xs opacity-60">Transfer via nomor handphone</p>
+                    </div>
+                    <svg class="w-5 h-5 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        <div id="qrisPage" class="hidden w-full space-y-6">
+            <button onclick="showPage('homePage')" class="flex items-center gap-2 text-sm opacity-60 hover:opacity-100 transition-opacity">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Kembali
+            </button>
+            <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 text-center space-y-4">
+                <h3 class="text-xl font-bold">Pembayaran QRIS</h3>
+                <div class="mx-auto w-64 h-64 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 relative overflow-hidden">
+                    <img src="" alt="QRIS Barcode" class="w-full h-full object-contain" id="qrisImage" onerror="this.style.display='none'">
+                    <span class="text-xs opacity-40 px-4 absolute text-center">QRIS Belum Diisi<br>(Silahkan isi file di kode)</span>
+                </div>
+                <p class="text-sm opacity-70">Silahkan scan QR di atas melalui aplikasi bank atau e-wallet Anda.</p>
+                <a href="https://t.me/AlipzzyOfficiaL" target="_blank" class="block w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors">Kirim Bukti Pembayaran</a>
+            </div>
+        </div>
+
+        <div id="gopayPage" class="hidden w-full space-y-6">
+            <button onclick="showPage('homePage')" class="flex items-center gap-2 text-sm opacity-60 hover:opacity-100 transition-opacity">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Kembali
+            </button>
+            <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 text-center space-y-6">
+                <div class="flex justify-center">
+                    <img src="https://files.catbox.moe/mug23y.jpg" alt="GoPay" class="w-20 h-20 object-contain rounded-xl shadow-sm">
+                </div>
+                <div class="space-y-2">
+                    <p class="text-sm opacity-60 uppercase tracking-widest font-bold">Nomor Tujuan</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <span id="gopayNumber" class="text-2xl font-mono font-bold tracking-wider">- Belum Diisi -</span>
+                        <button onclick="copyToClipboard('gopayNumber')" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-sm p-4 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-xl">
+                    Silahkan transfer nominal yang ditentukan ke nomor di atas, lalu klik tombol konfirmasi di bawah.
+                </div>
+                <a href="https://t.me/AlipzzyOfficiaL" target="_blank" class="block w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors">Kirim Bukti Pembayaran</a>
+            </div>
+        </div>
+
+        <div id="danaPage" class="hidden w-full space-y-6">
+            <button onclick="showPage('homePage')" class="flex items-center gap-2 text-sm opacity-60 hover:opacity-100 transition-opacity">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Kembali
+            </button>
+            <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 text-center space-y-6">
+                <div class="flex justify-center">
+                    <img src="https://files.catbox.moe/vxuyz6.jpg" alt="Dana" class="w-20 h-20 object-contain rounded-xl shadow-sm">
+                </div>
+                <div class="space-y-2">
+                    <p class="text-sm opacity-60 uppercase tracking-widest font-bold">Nomor Tujuan</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <span id="danaNumber" class="text-2xl font-mono font-bold tracking-wider">- Belum Diisi -</span>
+                        <button onclick="copyToClipboard('danaNumber')" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 00-2 2z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-sm p-4 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-xl">
+                    Pastikan nama penerima sudah sesuai sebelum melakukan transfer
+                </div>
+                <a href="https://t.me/AlipzzyOfficiaL" target="_blank" class="block w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors">Kirim Bukti Pembayaran</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="p-6 text-center space-y-2">
+        <p class="text-sm opacity-50">© 2026 AlipzzyPayment</p>
+        <a href="https://t.me/AlipzzyOfficiaL" target="_blank" class="inline-block text-xs font-semibold text-blue-500 hover:underline">Powered by t.me/AlipzzyOfficiaL</a>
+    </footer>
+
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 px-6 py-2 bg-slate-800 text-white rounded-full text-sm opacity-0 pointer-events-none transition-opacity duration-300 shadow-xl z-50">
+        Nomor berhasil disalin!
+    </div>
+
+    <script>
+        
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        } else {
+            html.classList.remove('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+
+        function showPage(pageId) {
+            const pages = ['homePage', 'qrisPage', 'gopayPage', 'danaPage'];
+            pages.forEach(p => {
+                document.getElementById(p).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            if (text.includes('Belum Diisi')) return;
+
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2000);
+        }
+
+        window.onload = function() {
+            // Contoh pengisian (Kosongkan jika ingin diisi manual di HTML):
+            // document.getElementById('gopayNumber').innerText = '08123456789';
+            // document.getElementById('danaNumber').innerText = '08123456789';
+            // document.getElementById('qrisImage').src = 'LINK_GAMBAR_QR_DISINI';
+        };
+    </script>
+
+</body>
+</html>
